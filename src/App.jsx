@@ -4,12 +4,26 @@ import BuildSettings from './components/BuildSettings.jsx';
 import BuildSummary from './components/BuildSummary.jsx';
 import MaterialList from './components/MaterialList.jsx';
 import Footer from './components/Footer.jsx';
+import BudgetPanel from './components/BudgetPanel.jsx';
+import { lineCost, toCents } from './utils/money.js';
 
 export default function App() {
   const [buildName, setBuildName] = useState('');
   const [category, setCategory] = useState('3D printing');
   const [materials, setMaterials] = useState([]);
   const nextMaterialId = useRef(1);
+  const [budget, setBudget] = useState('');
+
+  // Totals are calculated from state rather than stored in another state value.
+  const totalCents = materials.reduce((total, material) => total + lineCost(material), 0);
+  const budgetCents = toCents(budget);
+
+  function changeBudget(value) {
+    // Allow a blank value or a non-negative dollar amount with up to two decimals.
+    if (value === '' || (/^\d*(\.\d{0,2})?$/.test(value) && Number(value) <= 999999999)) {
+      setBudget(value);
+    }
+  }
 
   function addMaterial(material) {
     const newMaterial = { ...material, id: nextMaterialId.current };
@@ -38,11 +52,12 @@ export default function App() {
         </div>
         <div className="workspace">
           <div className="main-column">
-            <BuildSettings buildName={buildName} category={category} onNameChange={setBuildName} onCategoryChange={setCategory} />
+            <BuildSettings buildName={buildName} category={category} onNameChange={setBuildName} onCategoryChange={setCategory} budget={budget} onBudgetChange={changeBudget} />
             <MaterialList materials={materials} onAdd={addMaterial} onUpdate={updateMaterial} onRemove={removeMaterial} />
           </div>
           <aside className="side-column">
             <BuildSummary buildName={buildName} category={category} materialCount={materials.length} />
+            <BudgetPanel budgetCents={budgetCents} totalCents={totalCents} />
           </aside>
         </div>
       </main>

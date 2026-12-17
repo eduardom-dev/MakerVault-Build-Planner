@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatMoney, lineCost } from '../utils/money.js';
 
 export default function MaterialRow({ material, onUpdate, onRemove }) {
   const [editing, setEditing] = useState(false);
@@ -36,6 +37,7 @@ export default function MaterialRow({ material, onUpdate, onRemove }) {
       ) : (
         <>
           <div className="material-info"><h3>{material.name}</h3><p>{material.quantity} × ${Number(material.unitPrice).toFixed(2)}</p></div>
+          <strong className="line-total">{formatMoney(lineCost(material))}</strong>
           <div className="row-actions"><button className="small-button" type="button" onClick={startEdit} aria-label={`Edit ${material.name}`}>Edit</button><button className="small-button remove-button" type="button" onClick={() => onRemove(material.id)} aria-label={`Remove ${material.name}`}>Remove</button></div>
         </>
       )}

@@ -1,6 +1,6 @@
 const categories = ['3D printing', 'Laser cutting', 'Electronics'];
 
-export default function BuildSettings({ buildName, category, onNameChange, onCategoryChange }) {
+export default function BuildSettings({ buildName, category, onNameChange, onCategoryChange, budget, onBudgetChange }) {
   return (
     <section className="panel settings" aria-labelledby="settings-heading">
       <p className="eyebrow">01 / CONFIGURATION</p>
@@ -13,6 +13,9 @@ export default function BuildSettings({ buildName, category, onNameChange, onCat
           <select value={category} onChange={(event) => onCategoryChange(event.target.value)}>
             {categories.map((item) => <option key={item}>{item}</option>)}
           </select>
+        </label>
+        <label>Budget ($)
+          <input type="number" min="0" max="999999999" step="0.01" value={budget} onChange={(event) => onBudgetChange(event.target.value)} placeholder="0.00" />
         </label>
       </div>
     </section>
