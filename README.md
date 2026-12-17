@@ -24,16 +24,16 @@ Once the final stage works, create a GitHub repository and follow GitHub's instr
 
 **Live URL:** Not deployed yet — replace this line with your actual Netlify URL and commit the README update. Submit your GitHub repository URL and live Netlify URL in Brightspace.
 
-## Stage 1 — Layout and configuration
+## Stage 2 — Material management
 
-Suggested commit: `add responsive planner layout and build settings`
+Suggested commit: `add material creation editing and removal`
 
-- `App.jsx` owns build name and category. `BuildSettings` changes them through props; `BuildSummary` displays them.
-- `Header`, `Footer`, and `MaterialList` establish the workspace. Material management and budget features intentionally arrive later.
-- Test: type a build name and select each category; confirm the summary updates. Clear the name to see “Untitled build.” Resize to mobile and verify the columns stack without horizontal scrolling.
+Includes Stage 1 layout and controlled settings. `App` now owns the materials array. `MaterialForm` owns its draft inputs, `MaterialList` renders the array, and `MaterialRow` owns temporary edit fields. `BuildSummary` also receives the material count. Stable IDs are assigned when adding using a `useRef` counter, and array updates use spread, map and filter rather than mutation.
+
+Test: add a material with quantity 2 and price 12.50; edit its quantity and save; cancel another edit; add a second row and remove the first. Confirm the other row stays intact and the count updates. Remove the last row to see the empty state. Invalid negative prices, zero quantities and blank fields must not be accepted. Budget calculations arrive in Stage 3.
 
 ## Verification performed
 
-Passed: Build name and category changes, empty name fallback, responsive layout at desktop and 320px, and no runtime console errors.
+Passed: All stage 1 checks, add/edit/save/cancel/remove, stable remaining row, material count, zero quantity rejection, empty state, mobile at 375px and 320px, and no runtime console errors.
 
 The source was transpiled offline and exercised in Chromium using the locally available React 19.1.1 runtime. The npm registry was unreachable in the test environment, so `npm install`, the Vite dev server, and the actual Vite production build could not be verified. Run the local and production checks above on your machine before committing and deploying. The offline test harness is not part of the application.

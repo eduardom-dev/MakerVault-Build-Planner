@@ -45,3 +45,25 @@ input::placeholder { color: #687b91; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 26px; padding: 14px 3px; border-top: 1px solid #a9bdd2; font-size: 11px; color: #52677f; }
 @media (max-width: 780px) { .workspace { grid-template-columns: 1fr; } .shell { padding: 16px; } }
 @media (max-width: 480px) { .settings-fields { grid-template-columns: 1fr; } .panel { padding: 17px; } .topbar { padding: 10px; gap: 8px; } .brand { font-size: 17px; gap: 7px; } .brand-mark { width: 34px; height: 34px; } .brand-sub { font-size: 8px; letter-spacing: .7px; } .local-status { font-size: 8px; letter-spacing: .2px; } .hero { padding-top: 27px; } }
+
+
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.count-tag { color: #3b5b7e; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.material-form { padding: 15px; border: 1px solid #b2c9df; border-radius: 12px; background: #dcecfbb0; margin-bottom: 15px; }
+.material-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, .8fr) minmax(0, 1fr); gap: 10px; }
+.primary-button, .small-button { cursor: pointer; border: 1px solid #7d9bbd; border-radius: 8px; font-weight: 700; font-size: 12px; min-height: 36px; padding: 8px 12px; }
+.primary-button { background: linear-gradient(#377ebd, #235d9c); color: white; border-color: #255a93; box-shadow: inset 0 1px 0 #ffffff40; }
+.primary-button:hover { background: #19528d; }
+.material-form > .primary-button { margin-top: 12px; }
+.small-button { color: #2c5378; background: linear-gradient(#f9fcff, #dce9f7); }
+.small-button:hover { background: #e8f4ff; }
+.remove-button { color: #9b343f; }
+.material-list { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
+.material-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #bbcee1; border-radius: 11px; padding: 12px; background: #f8fbffad; }
+.material-info { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.material-info h3 { margin: 0 0 3px; }
+.material-info p { font-size: 12px; color: var(--muted); margin: 0; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.edit-form { width: 100%; }
+.edit-form .row-actions { margin-top: 10px; }
+@media (max-width: 480px) { .material-fields { grid-template-columns: 1fr 1fr; } .material-fields label:first-child { grid-column: 1 / -1; } .material-row .material-info { flex-basis: 100%; } }
